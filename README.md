@@ -30,8 +30,6 @@ static int Fibonacci(int n)
 
 ## 3. Код после рефакторинга
 
-### Вариант с мемоизацией
-
 ```csharp
 static Dictionary<int, long> memo = new Dictionary<int, long>();
 
@@ -54,3 +52,14 @@ static long Fibonacci(int n)
 | Надёжность / стабильность           | склонен к таймаутам / сбоям на больших n | стабильный, предсказуемый                     |
 
 **Вывод:** после рефакторинга программа стала значительно эффективнее по времени и памяти, масштабируется на большие значения n, избегает повторных вычислений.
+
+## 4. До/После
+До:
+RefactoringExample git:(main) ✗ dotnet run
+Fibonacci(35) = 9227465
+Время: 47 мс
+
+После:
+RefactoringExample git:(main) dotnet run
+Fibonacci(35) = 9227465
+Время: 1 мс
